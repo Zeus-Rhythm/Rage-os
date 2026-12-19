@@ -326,7 +326,20 @@ jobs:
 
           7z l "$OUTPUT" | grep -q 'ota_v0'
 
-          echo "Latest official HiBy R1 firmware is ready."
+          echo "Latest official HiBy R1 firmware is ready.
+
+                - name: Seal podcast keys
+        env:
+          PODCAST_API_KEY: ${{ secrets.PODCAST_API_KEY }}
+          PODCAST_API_SECRET: ${{ secrets.PODCAST_API_SECRET }}
+        run: |
+          cat > sonix-player/streaming-keys.ini <<EOF
+          [podcast]
+          api_key = $PODCAST_API_KEY
+          api_secret = $PODCAST_API_SECRET
+          EOF
+          cd sonix-player
+          python3 tools/seal_streamkeys.py seal
 
       # ============================================================
       # BUILD SONIX PLAYER
