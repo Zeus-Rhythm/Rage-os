@@ -326,9 +326,7 @@ jobs:
 
           7z l "$OUTPUT" | grep -q 'ota_v0'
 
-          echo "Latest official HiBy R1 firmware is ready.
-
-                - name: Seal podcast keys
+          echo "Latest official HiBy R1 firmware is ready.- name: Seal podcast keys
         env:
           PODCAST_API_KEY: ${{ secrets.PODCAST_API_KEY }}
           PODCAST_API_SECRET: ${{ secrets.PODCAST_API_SECRET }}
